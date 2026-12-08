@@ -134,6 +134,10 @@
   .qr-box{margin-top:20px;border:2px dashed var(--gold);border-radius:16px;padding:26px;text-align:center;background:var(--cream)}
   .qr-box .qr{width:130px;height:130px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:40px}
   .qr-box p{font-size:13px;color:var(--muted)}
+  .brand-card{display:flex;gap:22px;align-items:center;margin-top:28px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:24px}
+  .brand-card .qr-img{width:118px;height:118px;border-radius:12px;border:1px solid var(--line);background:#fff;flex:none}
+  .brand-card .bc-name{font-size:20px;font-weight:900;margin-bottom:8px;color:var(--ink)}
+  .brand-card p{font-size:13px;color:var(--muted);line-height:1.7}
   .success-box{max-width:560px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px 34px;text-align:center;box-shadow:var(--shadow)}
   .success-box .ok{width:72px;height:72px;border-radius:50%;background:#e8f5e9;color:#2e7d32;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
   .success-box h2{font-size:24px;margin-bottom:10px}
@@ -168,6 +172,7 @@
     .features,.steps{grid-template-columns:1fr}
     .foot-grid{grid-template-columns:1fr}
     .hero-tile .tile-img{width:72px;height:72px}
+    .brand-card{flex-direction:column;text-align:center}
   }
 </style>
 </head>
@@ -338,6 +343,7 @@ const PRODUCTS = [
 ];
 
 /* ==================== 状态 ==================== */
+const QR_IMG = "assets/qrcode.png";
 const state = { cat:"all", keyword:"", intentProduct:"", intentNote:"" };
 function pdt(id){ return PRODUCTS.find(p=>p.id===id); }
 
@@ -525,6 +531,14 @@ function renderDetail(id){
             <button class="btn btn-gold" onclick="goContact('${p.id}',document.getElementById('detailNote').value)">咨询这款</button>
             <button class="btn btn-ghost" style="border-color:var(--line);color:var(--ink)" onclick="location.hash='#/contact'">联系客服</button>
           </div>
+          <div class="brand-card">
+            <img class="qr-img" src="${QR_IMG}" alt="好印来官网二维码">
+            <div>
+              <div class="bc-name">好印来礼品</div>
+              <p>专业企业广告促销礼品定制，免费设计、快速打样。扫码访问官网浏览更多品类，或直接联系冯经理咨询报价。</p>
+              <p style="margin-top:6px">📱 手机/微信：15279277034</p>
+            </div>
+          </div>
         </div>
       </div>
       ${related.length? `
@@ -561,8 +575,8 @@ function renderContact(){
             <li><span class="ci-ico">✉️</span><span>邮箱：3912966519@qq.com</span></li>
           </ul>
           <div class="qr-box">
-            <div class="qr">▦</div>
-            <p>微信扫码咨询（此处替换为您的微信二维码图片）</p>
+            <img class="qr" src="${QR_IMG}" alt="好印来官网二维码" style="width:130px;height:130px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff">
+            <p>扫码访问好印来官网，查看更多定制礼品</p>
           </div>
         </div>
         <div class="panel">
