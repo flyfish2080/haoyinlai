@@ -132,10 +132,10 @@
   .contact-list li:last-child{border:none}
   .contact-list .ci-ico{color:var(--red)}
   .qr-box{margin-top:20px;border:2px dashed var(--gold);border-radius:16px;padding:26px;text-align:center;background:var(--cream)}
-  .qr-box .qr{width:130px;height:130px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:40px}
+  .qr-box .qr{width:132px;height:172px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:40px}
   .qr-box p{font-size:13px;color:var(--muted)}
   .brand-card{display:flex;gap:22px;align-items:center;margin-top:28px;background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:24px}
-  .brand-card .qr-img{width:118px;height:118px;border-radius:12px;border:1px solid var(--line);background:#fff;flex:none}
+  .brand-card .qr-img{width:118px;height:153px;border-radius:12px;border:1px solid var(--line);background:#fff;flex:none;object-fit:contain}
   .brand-card .bc-name{font-size:20px;font-weight:900;margin-bottom:8px;color:var(--ink)}
   .brand-card p{font-size:13px;color:var(--muted);line-height:1.7}
   .success-box{max-width:560px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px 34px;text-align:center;box-shadow:var(--shadow)}
@@ -343,7 +343,7 @@ const PRODUCTS = [
 ];
 
 /* ==================== 状态 ==================== */
-const QR_IMG = "assets/qrcode.png";
+const QR_IMG = "assets/qrcode_card.png";
 const state = { cat:"all", keyword:"", intentProduct:"", intentNote:"" };
 function pdt(id){ return PRODUCTS.find(p=>p.id===id); }
 
@@ -575,7 +575,7 @@ function renderContact(){
             <li><span class="ci-ico">✉️</span><span>邮箱：3912966519@qq.com</span></li>
           </ul>
           <div class="qr-box">
-            <img class="qr" src="${QR_IMG}" alt="好印来官网二维码" style="width:130px;height:130px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff">
+            <img class="qr" src="${QR_IMG}" alt="好印来官网二维码" style="width:132px;height:172px;object-fit:contain;border-radius:12px;border:1px solid var(--line);background:#fff">
             <p>扫码访问好印来官网，查看更多定制礼品</p>
           </div>
         </div>
