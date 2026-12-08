@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>好印来礼品有限公司 · 广告礼品定制印刷</title>
+<meta name="description" content="好印来礼品有限公司专业定制广告打火机、抽纸、扑克牌、包装盒、纸杯、帆布袋等促销礼品，支持企业 Logo 印刷，欢迎咨询报价。">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap">
+<style>
+  :root{
+    --red:#c8332b; --red-dark:#9e221c; --gold:#e8a33d; --gold-light:#f6c877;
+    --cream:#fbf6ef; --ink:#2b2622; --muted:#7a6f66; --line:#ecdfd1;
+    --card:#ffffff; --shadow:0 8px 24px rgba(80,40,20,.10); --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    background:var(--cream); color:var(--ink); line-height:1.6;
+  }
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+  button{font-family:inherit;cursor:pointer}
+
+  /* ===== 顶部导航 ===== */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--red),var(--red-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:20px;box-shadow:var(--shadow)}
+  .brand-text{display:flex;flex-direction:column;line-height:1.15}
+  .brand-text b{font-size:18px;font-weight:900;letter-spacing:1px}
+  .brand-text small{font-size:11px;color:var(--muted);letter-spacing:2px}
+  nav.menu{display:flex;gap:28px;align-items:center}
+  nav.menu a{font-size:15px;color:var(--ink);font-weight:500;position:relative;padding:6px 0}
+  nav.menu a.active,nav.menu a:hover{color:var(--red)}
+  .contact-btn{display:flex;align-items:center;gap:8px;background:var(--red);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-size:14px;font-weight:600}
+  .contact-btn:hover{background:var(--red-dark)}
+  .burger{display:none;background:none;border:none;font-size:24px}
+
+  /* ===== Hero ===== */
+  .hero{background:linear-gradient(135deg,var(--red-dark) 0%,var(--red) 55%,#d8543a 100%);color:#fff;overflow:hidden}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:72px 0}
+  .hero-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px;font-size:13px;letter-spacing:1px}
+  .hero h1{font-size:44px;font-weight:900;line-height:1.25;margin:22px 0 16px}
+  .hero h1 em{font-style:normal;color:var(--gold-light)}
+  .hero p{font-size:16px;color:rgba(255,255,255,.9);max-width:520px;margin-bottom:28px}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .btn{border:none;border-radius:999px;padding:13px 26px;font-size:15px;font-weight:600;transition:.2s}
+  .btn-gold{background:var(--gold);color:var(--ink)}
+  .btn-gold:hover{background:var(--gold-light)}
+  .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,.55);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .hero-stats{display:flex;gap:34px;margin-top:38px;flex-wrap:wrap}
+  .hero-stats .stat b{font-size:26px;font-weight:900;color:var(--gold-light)}
+  .hero-stats .stat span{display:block;font-size:13px;color:rgba(255,255,255,.8)}
+  .hero-visual{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .hero-tile{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px 14px;text-align:center;backdrop-filter:blur(4px)}
+  .hero-tile .tile-img{width:56px;height:56px;object-fit:contain;border-radius:12px;margin:0 auto;display:block;background:#fff}
+  .hero-tile span{display:block;font-size:13px;margin-top:8px}
+
+  /* ===== 通用区块 ===== */
+  section.block{padding:64px 0}
+  .sec-head{text-align:center;margin-bottom:38px}
+  .sec-head .kicker{color:var(--red);font-weight:700;letter-spacing:3px;font-size:13px}
+  .sec-head h2{font-size:30px;font-weight:900;margin:8px 0 10px}
+  .sec-head p{color:var(--muted);max-width:560px;margin:0 auto}
+
+  /* 优势 */
+  .features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .feature{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;box-shadow:var(--shadow)}
+  .feature .ico{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#fbe7d2,var(--gold-light));display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:14px}
+  .feature h3{font-size:17px;margin-bottom:8px}
+  .feature p{font-size:14px;color:var(--muted)}
+
+  /* 流程 */
+  .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px 18px;text-align:center}
+  .step .num{width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+  .step h3{font-size:15px;margin-bottom:6px}
+  .step p{font-size:13px;color:var(--muted)}
+
+  /* ===== 产品列表 ===== */
+  .filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-bottom:28px}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 18px;font-size:14px;color:var(--ink)}
+  .chip.active{background:var(--red);color:#fff;border-color:var(--red)}
+  .search-box{margin:0 auto 26px;max-width:420px;position:relative}
+  .search-box input{width:100%;border:1px solid var(--line);border-radius:999px;padding:12px 20px 12px 44px;font-size:14px;background:#fff}
+  .search-box .si{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+  .p-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:.2s;display:flex;flex-direction:column}
+  .p-card:hover{transform:translateY(-4px)}
+  .p-thumb{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
+  .p-cat{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.85);border-radius:999px;font-size:12px;padding:4px 12px;color:var(--red);font-weight:600}
+  .p-body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .p-body h3{font-size:17px;font-weight:700}
+  .p-body .desc{font-size:13px;color:var(--muted);flex:1}
+  .p-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+  .p-meta b{color:var(--ink)}
+  .p-price{color:var(--red);font-weight:900;font-size:18px}
+  .p-price small{font-size:12px;color:var(--muted);font-weight:400}
+  .p-actions{display:flex;gap:10px}
+  .btn-sm{flex:1;border-radius:10px;padding:10px 0;font-size:14px;font-weight:600;border:1px solid var(--line);background:#fff}
+  .btn-sm.primary{background:var(--red);color:#fff;border-color:var(--red)}
+  .btn-sm:hover{opacity:.9}
+  .empty{text-align:center;color:var(--muted);padding:60px 0}
+
+  /* ===== 详情 ===== */
+  .detail{display:grid;grid-template-columns:1fr 1fr;gap:36px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:34px;box-shadow:var(--shadow)}
+  .detail-thumb{border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:96px;min-height:320px;position:relative;overflow:hidden}
+  .p-thumb img,.detail-thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .thumb-emo{position:relative;z-index:0}
+  .detail h2{font-size:28px;font-weight:900;margin-bottom:10px}
+  .detail .d-price{color:var(--red);font-weight:900;font-size:24px;margin:12px 0}
+  .detail .d-desc{color:var(--muted);margin-bottom:20px}
+  .d-spec{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+  .d-spec li{background:var(--cream);border-radius:10px;padding:10px 14px;font-size:14px}
+  .d-spec b{color:var(--muted);font-weight:500;display:block;font-size:12px}
+  .note-area{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;font-size:14px;font-family:inherit;min-height:74px;resize:vertical}
+
+  /* ===== 联系 / 留资 ===== */
+  .contact-layout{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:start}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+  .panel h3{font-size:18px;margin-bottom:18px}
+  .form-row{margin-bottom:16px}
+  .form-row label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+  .form-row label .req{color:var(--red)}
+  .form-row input,.form-row select,.form-row textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px;font-family:inherit;background:var(--cream)}
+  .form-row textarea{min-height:80px;resize:vertical}
+  .contact-list{list-style:none}
+  .contact-list li{display:flex;gap:12px;padding:12px 0;font-size:14px;border-bottom:1px dashed var(--line)}
+  .contact-list li:last-child{border:none}
+  .contact-list .ci-ico{color:var(--red)}
+  .qr-box{margin-top:20px;border:2px dashed var(--gold);border-radius:16px;padding:26px;text-align:center;background:var(--cream)}
+  .qr-box .qr{width:130px;height:130px;border-radius:12px;background:#fff;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:40px}
+  .qr-box p{font-size:13px;color:var(--muted)}
+  .success-box{max-width:560px;margin:40px auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:44px 34px;text-align:center;box-shadow:var(--shadow)}
+  .success-box .ok{width:72px;height:72px;border-radius:50%;background:#e8f5e9;color:#2e7d32;font-size:36px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px}
+  .success-box h2{font-size:24px;margin-bottom:10px}
+  .success-box p{color:var(--muted);margin-bottom:8px}
+
+  /* 关于 */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .about-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:28px}
+  .about-card h3{font-size:18px;margin-bottom:12px}
+  .about-card p{color:var(--muted);font-size:14px}
+
+  /* Footer */
+  footer{background:#2b2622;color:#d9cfc5;padding:44px 0 24px;margin-top:40px}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:30px}
+  footer h4{color:#fff;margin-bottom:14px;font-size:15px}
+  footer li{list-style:none;font-size:13px;margin-bottom:8px;color:#b7aca1}
+  .foot-bottom{border-top:1px solid #4a423b;margin-top:30px;padding-top:18px;text-align:center;font-size:12px;color:#8d8278}
+
+  /* 响应式 */
+  @media (max-width:1000px){
+    .grid{grid-template-columns:repeat(3,1fr)}
+    .features{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .hero-inner{grid-template-columns:1fr}
+    .detail,.contact-layout,.about-grid{grid-template-columns:1fr}
+  }
+  @media (max-width:680px){
+    nav.menu{display:none}
+    .burger{display:block}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .hero h1{font-size:30px}
+    .features,.steps{grid-template-columns:1fr}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#/home">
+      <div class="brand-mark">印</div>
+      <div class="brand-text"><b>好印来礼品</b><small>HAOYINLAI GIFT</small></div>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#/home" data-route="home">首页</a>
+      <a href="#/products" data-route="products">产品中心</a>
+      <a href="#/home" data-route="steps">定制流程</a>
+      <a href="#/home" data-route="about">关于我们</a>
+    </nav>
+    <button class="contact-btn" onclick="location.hash='#/contact'">
+      <span>💬</span><span>联系咨询</span>
+    </button>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<!-- ===== Footer ===== -->
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <h4>好印来礼品有限公司</h4>
+      <p style="font-size:13px;color:#b7aca1;max-width:320px">专注企业广告促销礼品定制，提供设计、打样、印刷、配送一站式服务，让您的品牌随礼品走进千家万户。</p>
+    </div>
+    <div>
+      <h4>热门定制</h4>
+      <ul>
+        <li>广告打火机</li><li>盒装抽纸</li><li>广告扑克牌</li><li>礼品包装盒</li><li>广告纸杯</li><li>帆布袋定制</li>
+      </ul>
+    </div>
+    <div>
+      <h4>联系方式</h4>
+      <ul>
+        <li>手机/微信：13064159168</li>
+        <li>邮箱：3912966519@qq.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">© 2026 好印来礼品有限公司 · 赣ICP备XXXXXXXX号（备案后填写）· 页面价格仅供参考，具体以客服正式报价为准</div>
+</footer>
+
+<script>
+/* ==================== 数据 ==================== */
+const CATEGORIES = {
+  all:       { name:"全部产品" },
+  lighter:   { name:"打火机" },
+  paper:     { name:"纸品纸巾" },
+  poker:     { name:"扑克牌" },
+  package:   { name:"包装礼盒" },
+  cloth:     { name:"布艺服饰" },
+  daily:     { name:"居家日用" },
+  stationery:{ name:"文具办公" },
+  digital:   { name:"数码电子" },
+  gift:      { name:"其他礼品" }
+};
+
+const PRODUCTS = [
+  { id:"lighter-1", cat:"lighter", emo:"🔥", name:"防风广告打火机",
+    desc:"金属/塑料机身，可丝印 Logo 与宣传语，防风耐用，餐饮、烟酒、房产促销常用。",
+    specs:[["材质","塑料 / 金属可选"],["尺寸","约 8×2.2 cm"],["工艺","丝印 / 烫金 / 贴标"],["包装","50 只/盒，500 只/箱"]],
+    craft:"正面丝印，支持多色 Logo；背面可加印宣传语。",
+    moq:500, unit:"只", priceMin:0.35, priceMax:0.60 },
+  { id:"lighter-2", cat:"lighter", emo:"🕯️", name:"明火直冲打火机",
+    desc:"直冲蓝焰，机身可定制彩印图案，适合年会伴手礼与门店派发。",
+    specs:[["材质","ABS 塑料"],["尺寸","约 7.5×2 cm"],["工艺","四面彩印 / 丝印"],["包装","50 只/盒"]],
+    craft:"整面彩印，色彩还原度高，支持小批量定制。",
+    moq:500, unit:"只", priceMin:0.45, priceMax:0.80 },
+  { id:"paper-1", cat:"paper", emo:"🧻", name:"盒装广告抽纸",
+    desc:"硬盒抽纸，盒身四面彩印品牌画面，适用于酒店、茶楼、KTV、汽车 4S 店。",
+    specs:[["规格","抽取式 200 抽"],["材质","原生木浆"],["工艺","盒身四面彩印 / 覆膜"],["装箱","48 盒/箱"]],
+    craft:"盒体全彩印刷，可定制纸巾包装与抽取口贴标。",
+    moq:1000, unit:"盒", priceMin:1.20, priceMax:2.00 },
+  { id:"paper-2", cat:"paper", emo:"🧴", name:"软抽便携纸巾",
+    desc:"袋装软抽，外袋彩印 Logo，轻便易派发，适合展会、门店活动随手礼。",
+    specs:[["规格","10 包装/提"],["材质","三层木浆"],["工艺","外袋彩印"],["装箱","50 提/箱"]],
+    craft:"外袋多色印刷，可印二维码与联系方式。",
+    moq:1000, unit:"提", priceMin:1.50, priceMax:2.60 },
+  { id:"poker-1", cat:"poker", emo:"🃏", name:"双面彩印广告扑克",
+    desc:"牌盒与牌背均可定制品牌图案，正面标准牌面，背面广告展示，文娱促销常用。",
+    specs:[["规格","57×87 mm"],["纸张","300g 蓝芯纸"],["工艺","双面覆膜彩印"],["装箱","100 副/箱"]],
+    craft:"牌背整版彩印，牌盒烫金/UV，支持企业专属图案。",
+    moq:500, unit:"副", priceMin:2.50, priceMax:4.50 },
+  { id:"package-1", cat:"package", emo:"🎁", name:"天地盖礼品包装盒",
+    desc:"硬裱天地盖礼盒，挺括高档，支持烫金、UV、专色印刷，适合礼品与伴手礼包装。",
+    specs:[["材质","灰板裱铜版纸"],["工艺","烫金 / UV / 击凸"],["内衬","海绵 / 卡纸可选"],["规格","按需定制尺寸"]],
+    craft:"盒面专色印刷 + 烫金 Logo，内衬可定做。",
+    moq:300, unit:"个", priceMin:5.00, priceMax:15.00 },
+  { id:"package-2", cat:"package", emo:"📦", name:"瓦楞彩印包装盒",
+    desc:"三层/五层瓦楞彩盒，承重好、印刷成本低，适合产品外包装与快递发货箱。",
+    specs:[["材质","E 瓦 / B 瓦"],["工艺","四色印刷 / 覆膜"],["尺寸","按产品定制"],["起订","300 个起"]],
+    craft:"正面多色印刷，可做牛皮纸原色或全彩覆光膜。",
+    moq:300, unit:"个", priceMin:1.20, priceMax:3.80 },
+  { id:"paper-3", cat:"paper", emo:"☕", name:"广告一次性纸杯",
+    desc:"食品级纸杯，杯身彩印品牌标识，9 盎司常用，适合企业接待、展会与门店。",
+    specs:[["容量","9 盎司 / 7 盎司"],["材质","食品级纸 + PE 淋膜"],["工艺","杯身彩印"],["装箱","1000 只/箱"]],
+    craft:"杯身一圈印刷，支持多色 Logo 与二维码。",
+    moq:1000, unit:"只", priceMin:0.28, priceMax:0.50 },
+  { id:"gift-1", cat:"cloth", emo:"👜", name:"广告帆布袋",
+    desc:"纯棉/帆布手提袋，丝印或热转印图案，可重复使用，环保宣传与展会伴手礼佳选。",
+    specs:[["材质","8A 安帆布"],["尺寸","35×40 cm"],["工艺","丝印 / 热转印"],["提手","棉织带"]],
+    craft:"单面/双面丝印，彩色图案可选热转印。",
+    moq:300, unit:"个", priceMin:3.50, priceMax:8.00 },
+  { id:"gift-2", cat:"stationery", emo:"🖊️", name:"广告中性笔",
+    desc:"塑料/金属笔杆，笔身丝印 Logo，书写流畅，商务会议与办公派送常用礼品。",
+    specs:[["类型","中性笔 / 圆珠笔"],["颜色","笔杆多色可选"],["工艺","笔身丝印 / 镭射"],["装箱","500 支/盒"]],
+    craft:"笔身侧面丝印 Logo，金属款支持镭射雕刻。",
+    moq:1000, unit:"支", priceMin:0.40, priceMax:1.20 },
+  { id:"gift-3", cat:"gift", emo:"🔑", name:"亚克力广告钥匙扣",
+    desc:"亚克力/金属钥匙扣，可定制异形图案与照片，轻便醒目，便于长期携带展示品牌。",
+    specs:[["材质","亚克力 / 金属"],["工艺","双面印刷 / 滴胶"],["形状","异形切割"],["配件","钥匙圈 + 链条"]],
+    craft:"双面彩印覆滴胶，异形按稿切割。",
+    moq:500, unit:"个", priceMin:1.00, priceMax:3.00 },
+  { id:"gift-4", cat:"gift", emo:"🪭", name:"PP 广告扇",
+    desc:"塑料团扇/手柄扇，整面彩印广告，夏季地推、门店派发适用。",
+    specs:[["材质","PP 塑料"],["尺寸","扇面约 18 cm"],["工艺","整面彩印"],["装箱","1000 把/包"]],
+    craft:"双面整版彩印，可加印二维码。",
+    moq:1000, unit:"把", priceMin:0.25, priceMax:0.55 },
+  { id:"gift-5", cat:"paper", emo:"📅", name:"广告台历挂历",
+    desc:"专版企业台历/挂历，内页可植入品牌案例与节假日提示，全年品牌陪伴。",
+    specs:[["类型","台历 / 挂历"],["纸张","铜版纸"],["工艺","专版印刷 + 装订"],["页数","13 张/本"]],
+    craft:"封面专版印刷，内页可排企业宣传图文。",
+    moq:200, unit:"本", priceMin:6.00, priceMax:18.00 },
+  { id:"nonwoven-1", cat:"cloth", emo:"🛍️", name:"广告无纺布袋",
+    desc:"无纺布手提袋，轻便透气、可重复使用，适合展会装资料、门店促销与环保宣传。",
+    specs:[["材质","无纺布 80g"],["尺寸","35×40 cm"],["工艺","丝印 / 热转印"],["提手","同色无纺布带"]],
+    craft:"单面/双面丝印，彩色图案可选热转印。",
+    moq:500, unit:"个", priceMin:1.20, priceMax:3.00 },
+  { id:"bottle-1", cat:"daily", emo:"🥤", name:"广告保温杯",
+    desc:"304 不锈钢真空保温杯，密封防漏，杯身可定制 Logo，商务回访与员工福利常用。",
+    specs:[["容量","350 / 500 ml"],["材质","304 不锈钢 + PP 盖"],["工艺","丝印 / 镭射 / 热转印"],["配件","杯盖 + 提绳"]],
+    craft:"杯身丝印或镭射雕刻，彩色图案可热转印。",
+    moq:200, unit:"个", priceMin:12.00, priceMax:35.00 },
+  { id:"umbrella-1", cat:"daily", emo:"☂️", name:"广告遮阳雨伞",
+    desc:"三折/直杆雨伞，伞面整版彩印品牌图案，晴雨两用，长期随行曝光。",
+    specs:[["类型","三折 / 直杆"],["伞面","碰击布 / 涤纶"],["工艺","伞面彩印 / 丝印"],["伞骨","镀锌钢骨"]],
+    craft:"伞面整版印刷，支持多色 Logo 与宣传语。",
+    moq:300, unit:"把", priceMin:8.00, priceMax:25.00 },
+  { id:"towel-1", cat:"daily", emo:"🧼", name:"广告毛巾浴巾",
+    desc:"纯棉/纤维毛巾，柔软吸水，可绣织品牌标，适合家居福利、酒店与活动伴手礼。",
+    specs:[["材质","纯棉 / 超细纤维"],["规格","35×75 cm"],["工艺","刺绣 / 织标 / 印花"],["包装","OPP 袋 / 礼盒可选"]],
+    craft:"一角刺绣 Logo 或织唛标，整面可印花。",
+    moq:500, unit:"条", priceMin:4.00, priceMax:12.00 },
+  { id:"notebook-1", cat:"stationery", emo:"📓", name:"广告定制笔记本",
+    desc:"皮面/纸面记事本，封面可烫金、丝印 Logo，内页可加印企业图文，会议办公常备。",
+    specs:[["类型","平装 / 皮面"],["内页","80g 道林纸"],["工艺","烫金 / 丝印 / UV"],["页数","约 100 张"]],
+    craft:"封面专色印刷 + 烫金 Logo，内页可排宣传页。",
+    moq:300, unit:"本", priceMin:5.00, priceMax:18.00 },
+  { id:"usb-1", cat:"digital", emo:"💾", name:"定制 Logo U 盘",
+    desc:"多种造型 U 盘，外壳镭射或彩印 Logo，可预存企业宣传资料，商务科技客户适用。",
+    specs:[["容量","8G / 16G / 32G"],["材质","金属 / 塑料"],["工艺","镭射 / 彩印"],["造型","常规 / 异形可选"]],
+    craft:"外壳镭射雕刻或多色彩印，容量按需求选配。",
+    moq:200, unit:"个", priceMin:15.00, priceMax:45.00 },
+  { id:"cap-1", cat:"cloth", emo:"🧢", name:"广告棒球帽",
+    desc:"帆布/棉棒球帽，帽身可丝印或刺绣 Logo，适合团建、促销、户外活动统一着装。",
+    specs:[["材质","棉 / 帆布"],["款式","棒球帽 / 鸭舌帽"],["工艺","丝印 / 刺绣"],["颜色","多色可选"]],
+    craft:"帽前片丝印或立体刺绣 Logo，侧面可加印标语。",
+    moq:300, unit:"顶", priceMin:5.00, priceMax:15.00 }
+];
+
+/* ==================== 状态 ==================== */
+const state = { cat:"all", keyword:"", intentProduct:"", intentNote:"" };
+function pdt(id){ return PRODUCTS.find(p=>p.id===id); }
+
+/* ==================== 工具 ==================== */
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function priceText(p){ return `¥${p.priceMin.toFixed(2)}–${p.priceMax.toFixed(2)}`; }
+
+/* ==================== 渲染：首页 ==================== */
+function renderHome(){
+  const hot = PRODUCTS.slice(0,8);
+  document.getElementById("app").innerHTML = `
+  <!-- Hero -->
+  <div class="hero">
+    <div class="wrap hero-inner">
+      <div>
+        <span class="hero-tag">🏭 定制加工 · 免费设计 · 快速打样</span>
+        <h1>把您的品牌<br>印进<em>每一件礼品</em>里</h1>
+        <p>好印来礼品有限公司专注企业广告促销礼品定制，覆盖打火机、抽纸、扑克牌、包装盒、纸杯、帆布袋等多类产品，从设计到交货一站式服务。</p>
+        <div class="hero-actions">
+          <button class="btn btn-gold" onclick="location.hash='#/products'">浏览产品 →</button>
+          <button class="btn btn-ghost" onclick="location.hash='#/contact'">咨询报价</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>20+</b><span>定制品类</span></div>
+          <div class="stat"><b>300 起</b><span>灵活起订</span></div>
+          <div class="stat"><b>约 7 天</b><span>常规交货</span></div>
+          <div class="stat"><b>免费</b><span>排版设计</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        ${["lighter-1","paper-1","poker-1","package-1","paper-3","gift-1"].map(id=>`<div class="hero-tile"><img class="tile-img" src="assets/${id}.jpg" alt="广告定制样品"><span>广告定制</span></div>`).join("")}
+      </div>
+    </div>
+  </div>
+
+  <!-- 优势 -->
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WHY CHOOSE US</div>
+        <h2>为什么选择好印来</h2>
+        <p>专业广告礼品定制团队，助力企业做好品牌宣传</p>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="ico">🎨</div><h3>设计排版支持</h3><p>设计师对接，根据您的 Logo 与文案提供排版效果图。</p></div>
+        <div class="feature"><div class="ico">📐</div><h3>起订量灵活</h3><p>多数品类 300–1000 起订，小批量活动也可承接。</p></div>
+        <div class="feature"><div class="ico">🚚</div><h3>交期可控</h3><p>常规订单约 7 天交货，急单可沟通加急排产。</p></div>
+        <div class="feature"><div class="ico">💯</div><h3>打样确认</h3><p>印刷前先确认打样，大货对照样稿验收。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门产品 -->
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">HOT PRODUCTS</div>
+        <h2>热门定制产品</h2>
+      </div>
+      <div class="grid">${hot.map(pCard).join("")}</div>
+      <div style="text-align:center;margin-top:30px">
+        <button class="btn btn-gold" onclick="location.hash='#/products'">查看全部产品</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="block" id="steps" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">HOW IT WORKS</div>
+        <h2>五步完成定制</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><h3>咨询选品</h3><p>挑选产品，告知数量与需求</p></div>
+        <div class="step"><div class="num">2</div><h3>设计报价</h3><p>排版沟通，给出明细报价</p></div>
+        <div class="step"><div class="num">3</div><h3>确认打样</h3><p>出效果图/实物样稿确认</p></div>
+        <div class="step"><div class="num">4</div><h3>排产印刷</h3><p>按确认稿批量生产印刷</p></div>
+        <div class="step"><div class="num">5</div><h3>验货交货</h3><p>质检合格后配送上门</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="block" id="about">
+    <div class="wrap about-grid">
+      <div class="about-card">
+        <h3>关于好印来</h3>
+        <p>好印来礼品有限公司位于江西九江，是一家集设计、生产、印刷、销售于一体的广告礼品定制企业。我们面向餐饮、烟酒、房产、教育、零售等行业，提供打火机、纸巾、扑克、礼盒、纸杯、布袋等品类促销礼品定制，助力企业以实用贴心的礼品传递品牌形象。</p>
+        <p style="margin-top:10px">我们坚持质量为先、交期为准、服务为根，期待与您沟通合作。</p>
+      </div>
+      <div class="about-card">
+        <h3>联系方式</h3>
+        <ul class="contact-list">
+          <li><span class="ci-ico">📱</span><span>手机/微信：13064159168</span></li>
+          <li><span class="ci-ico">✉️</span><span>邮箱：3912966519@qq.com</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>`;
+}
+
+/* ==================== 卡片 ==================== */
+function pCard(p){
+  return `<div class="p-card">
+    <div class="p-thumb" style="background:linear-gradient(135deg,#fdeee2,#fbe0c4)">
+      <span class="p-cat">${CATEGORIES[p.cat].name}</span>
+      <span class="thumb-emo">${p.emo}</span>
+      <img src="assets/${p.id}.jpg" alt="${esc(p.name)}" onerror="this.remove()">
+    </div>
+    <div class="p-body">
+      <h3>${esc(p.name)}</h3>
+      <div class="desc">${esc(p.desc)}</div>
+      <div class="p-meta"><span>起订 <b>${p.moq} ${p.unit}</b></span><span>工艺：${esc(p.craft.split("，")[0])}</span></div>
+      <div class="p-price">${priceText(p)} <small>/ ${p.unit}</small></div>
+      <div class="p-actions">
+        <button class="btn-sm" onclick="location.hash='#/detail/${p.id}'">查看详情</button>
+        <button class="btn-sm primary" onclick="goContact('${p.id}','')">咨询这款</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ==================== 渲染：产品列表 ==================== */
+function renderProducts(){
+  document.getElementById("app").innerHTML = `
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">PRODUCT CENTER</div>
+        <h2>产品中心</h2>
+        <p>选择品类或搜索产品，点击「咨询这款」即可向客服询问定制与报价</p>
+      </div>
+      <div class="search-box">
+        <span class="si">🔍</span>
+        <input type="text" placeholder="搜索产品，如：打火机 / 抽纸 / 礼盒" value="${esc(state.keyword)}"
+          oninput="state.keyword=this.value;renderProductGrid()">
+      </div>
+      <div class="filter-bar" id="filterBar"></div>
+      <div class="grid" id="pGrid"></div>
+    </div>
+  </section>`;
+  renderProductGrid();
+}
+function renderProductGrid(){
+  const bar=document.getElementById("filterBar");
+  const grid=document.getElementById("pGrid");
+  if(bar) bar.innerHTML = Object.keys(CATEGORIES).map(k=>
+    `<button class="chip ${state.cat===k?'active':''}" onclick="state.cat='${k}';renderProductGrid()">${CATEGORIES[k].name}</button>`).join("");
+  const list = PRODUCTS.filter(p=>
+    (state.cat==="all"||p.cat===state.cat) &&
+    (!state.keyword || (p.name+p.desc+CATEGORIES[p.cat].name).toLowerCase().includes(state.keyword.toLowerCase()))
+  );
+  if(grid) grid.innerHTML = list.length
+    ? list.map(pCard).join("")
+    : `<div class="empty" style="grid-column:1/-1">😕 没有找到相关产品，换个关键词试试</div>`;
+}
+
+/* ==================== 渲染：详情 ==================== */
+function renderDetail(id){
+  const p = pdt(id);
+  if(!p){ location.hash="#/products"; return; }
+  const related = PRODUCTS.filter(x=>x.cat===p.cat && x.id!==p.id).slice(0,4);
+  document.getElementById("app").innerHTML = `
+  <section class="block">
+    <div class="wrap">
+      <div style="margin-bottom:18px"><button class="btn-sm" style="padding:8px 18px" onclick="location.hash='#/products'">← 返回产品列表</button></div>
+      <div class="detail">
+        <div class="detail-thumb" style="background:linear-gradient(135deg,#fdeee2,#fbe0c4)">
+          <span class="thumb-emo">${p.emo}</span>
+          <img src="assets/${p.id}.jpg" alt="${esc(p.name)}" onerror="this.remove()">
+        </div>
+        <div>
+          <div class="p-meta" style="margin-bottom:8px"><span class="p-cat" style="position:static">${CATEGORIES[p.cat].name}</span></div>
+          <h2>${esc(p.name)}</h2>
+          <div class="d-price">${priceText(p)} <small style="color:var(--muted);font-weight:400">/ ${p.unit} · 起订 ${p.moq}${p.unit}</small></div>
+          <p class="d-desc">${esc(p.desc)}</p>
+          <ul class="d-spec">
+            ${p.specs.map(s=>`<li><b>${s[0]}</b>${esc(s[1])}</li>`).join("")}
+          </ul>
+          <p class="d-desc"><b>印刷工艺：</b>${esc(p.craft)}</p>
+          <textarea class="note-area" id="detailNote" placeholder="填写预估数量、印刷内容、Logo 要求、宣传语、交货时间等（选填）"></textarea>
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+            <button class="btn btn-gold" onclick="goContact('${p.id}',document.getElementById('detailNote').value)">咨询这款</button>
+            <button class="btn btn-ghost" style="border-color:var(--line);color:var(--ink)" onclick="location.hash='#/contact'">联系客服</button>
+          </div>
+        </div>
+      </div>
+      ${related.length? `
+      <div class="sec-head" style="margin-top:48px"><h2 style="font-size:22px">同类推荐</h2></div>
+      <div class="grid">${related.map(pCard).join("")}</div>`:""}
+    </div>
+  </section>`;
+}
+
+/* ==================== 联系 / 留资 ==================== */
+function goContact(id, note){
+  state.intentProduct = id || "";
+  state.intentNote = note || "";
+  location.hash = "#/contact";
+}
+function renderContact(){
+  const options = [`<option value="">暂无指定产品，先沟通需求</option>`].concat(
+    PRODUCTS.map(p=>`<option value="${p.id}" ${state.intentProduct===p.id?"selected":""}>${esc(p.name)}（${p.moq}${p.unit}起订）</option>`)
+  ).join("");
+  document.getElementById("app").innerHTML = `
+  <section class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">CONTACT US</div>
+        <h2>联系咨询 / 获取报价</h2>
+        <p>留下您的联系方式与需求，客服将在工作时间内与您对接报价与设计方案</p>
+      </div>
+      <div class="contact-layout">
+        <div class="panel">
+          <h3>联系方式</h3>
+          <ul class="contact-list">
+            <li><span class="ci-ico">📱</span><span>手机/微信：13064159168</span></li>
+            <li><span class="ci-ico">✉️</span><span>邮箱：3912966519@qq.com</span></li>
+          </ul>
+          <div class="qr-box">
+            <div class="qr">▦</div>
+            <p>微信扫码咨询（此处替换为您的微信二维码图片）</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>填写咨询信息</h3>
+          <form id="contactForm" onsubmit="submitContact(event)">
+            <div class="form-row"><label>您的称呼 <span class="req">*</span></label><input id="cName" required placeholder="怎么称呼您"></div>
+            <div class="form-row"><label>联系电话 <span class="req">*</span></label><input id="cPhone" required pattern="[0-9\-]{6,15}" placeholder="手机或座机号码"></div>
+            <div class="form-row"><label>公司 / 单位名称</label><input id="cCompany" placeholder="选填，如：某某餐饮管理有限公司"></div>
+            <div class="form-row"><label>意向产品</label><select id="cProduct">${options}</select></div>
+            <div class="form-row"><label>需求留言</label><textarea id="cNote" placeholder="预估数量、印刷内容、Logo、交货时间等">${esc(state.intentNote)}</textarea></div>
+            <button class="btn btn-gold" style="width:100%" type="submit">提交咨询</button>
+            <p style="font-size:12px;color:var(--muted);margin-top:12px">* 本页面为演示站点，提交的信息暂未发送到服务器；正式上线后可接入表单或客服系统。</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>`;
+}
+function submitContact(e){
+  e.preventDefault();
+  const name=document.getElementById("cName").value.trim();
+  document.getElementById("app").innerHTML = `
+  <section class="block"><div class="wrap">
+    <div class="success-box">
+      <div class="ok">✓</div>
+      <h2>咨询已提交</h2>
+      <p>感谢您，${esc(name)}！客服将在工作时间内尽快与您联系，核对产品、数量与设计方案。</p>
+      <p style="font-size:13px">如较紧急，可直接拨打页面电话或添加微信咨询。</p>
+      <div style="display:flex;gap:12px;justify-content:center;margin-top:24px;flex-wrap:wrap">
+        <button class="btn btn-gold" onclick="location.hash='#/products'">继续看产品</button>
+        <button class="btn btn-ghost" style="border-color:var(--line);color:var(--ink)" onclick="location.hash='#/home'">返回首页</button>
+      </div>
+    </div>
+  </div></section>`;
+  state.intentProduct=""; state.intentNote="";
+}
+
+/* ==================== 路由 ==================== */
+function router(){
+  const hash=location.hash.replace(/^#\/?/,"") || "home";
+  const [view, param]=hash.split("/");
+  document.querySelectorAll("nav.menu a").forEach(a=>{
+    const r=a.dataset.route;
+    a.classList.toggle("active", r===view || (view==="detail"&&r==="products"));
+  });
+  if(view==="products") renderProducts();
+  else if(view==="detail") renderDetail(param);
+  else if(view==="contact") renderContact();
+  else renderHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",router);
+router();
+</script>
+</body>
+</html>
