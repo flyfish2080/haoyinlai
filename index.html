@@ -183,8 +183,8 @@
     <nav class="menu" id="menu">
       <a href="#/home" data-route="home">首页</a>
       <a href="#/products" data-route="products">产品中心</a>
-      <a href="#/home" data-route="steps">定制流程</a>
-      <a href="#/home" data-route="about">关于我们</a>
+      <a href="#/home" data-route="steps" onclick="goSection('steps');return false">定制流程</a>
+      <a href="#/home" data-route="about" onclick="goSection('about');return false">关于我们</a>
     </nav>
     <button class="contact-btn" onclick="location.hash='#/contact'">
       <span>💬</span><span>联系咨询</span>
@@ -601,6 +601,15 @@ function submitContact(e){
 }
 
 /* ==================== 路由 ==================== */
+function goSection(id){
+  const el=document.getElementById(id);
+  if(location.hash !== "#/home"){
+    location.hash = "#/home";
+    setTimeout(()=>{ const t=document.getElementById(id); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); }, 150);
+  } else if(el){
+    el.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
 function router(){
   const hash=location.hash.replace(/^#\/?/,"") || "home";
   const [view, param]=hash.split("/");
